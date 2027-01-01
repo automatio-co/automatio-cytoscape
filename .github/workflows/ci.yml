@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      CYTOSCAPE_VERSION: 3.10.5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - run: ./gradlew build
+      - name: Get Cytoscape
+        run: |
+          curl -fsSL "https://github.com/cytoscape/cytoscape/releases/download/$CYTOSCAPE_VERSION/cytoscape-unix-$CYTOSCAPE_VERSION.tar.gz" | tar xz -C "$RUNNER_TEMP"
+          sudo apt-get update -q
+          sudo apt-get install -yq xvfb
+      - name: Use the app in Cytoscape
+        run: xvfb-run -s "-screen 0 1360x1100x24" node e2e/run.mjs
+        env:
+          CYTOSCAPE: ${{ runner.temp }}/cytoscape-unix-${{ env.CYTOSCAPE_VERSION }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: screens
+          path: build/e2e

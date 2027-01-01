@@ -1,0 +1,13 @@
+The app contains these libraries:
+
+Gson, https://github.com/google/gson
+Copyright 2008 Google Inc.
+Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+
+commonmark-java, https://github.com/commonmark/commonmark-java
+Copyright (c) 2015 Robin Stocker
+BSD 2-Clause License, see LICENSE-commonmark.txt
+
+autolink-java, https://github.com/robinst/autolink-java
+Copyright (c) 2015 Robin Stocker
+MIT License, with the same terms as in LICENSE
