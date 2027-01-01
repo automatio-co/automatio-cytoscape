@@ -8,6 +8,8 @@ import java.awt.Toolkit;
 import java.awt.Window;
 import java.awt.datatransfer.DataFlavor;
 import java.awt.event.InputEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.PrintWriter;
@@ -353,7 +355,20 @@ public class Drive {
     }
 
     private static void click(Component component) throws Exception {
-        mouse(component, new Point(component.getWidth() / 2, component.getHeight() / 2), InputEvent.BUTTON1_DOWN_MASK);
+        // A busy computer can lose a click on a window that was just opened.
+        boolean[] arrived = {false};
+        MouseAdapter listener = new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent event) {
+                arrived[0] = true;
+            }
+        };
+        ui(() -> { component.addMouseListener(listener); return null; });
+        for (int i = 0; i < 5 && !arrived[0]; i++) {
+            mouse(component, new Point(component.getWidth() / 2, component.getHeight() / 2), InputEvent.BUTTON1_DOWN_MASK);
+        }
+        ui(() -> { component.removeMouseListener(listener); return null; });
+        if (!arrived[0]) throw new AssertionError("The click did not arrive");
     }
 
     private static void mouse(Component component, Point point, int buttonMask) throws Exception {

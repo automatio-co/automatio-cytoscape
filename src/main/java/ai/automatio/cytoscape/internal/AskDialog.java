@@ -134,7 +134,7 @@ class AskDialog extends JDialog {
         JLabel note =
                 new JLabel(
                         selection.isEmpty()
-                                ? "The question is sent to automatio.ai."
+                                ? "The question is sent to automatio.ai, where an LLM answers."
                                 : "The question, the names and a short instruction are sent to"
                                         + " automatio.ai. Nothing else of the network is sent.");
         LookAndFeelUtil.makeSmall(note);
