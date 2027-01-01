@@ -188,7 +188,7 @@ class AnswersPanel extends JPanel implements CytoPanelComponent2 {
                             ? paragraph("The agent left no text.")
                             : AnswerHtml.render(task.answer()))
                     + paragraph(
-                            "Written by an AI: check what matters. "
+                            "Written by an LLM: check what matters. "
                                     + task.credits()
                                     + " credits.");
         }

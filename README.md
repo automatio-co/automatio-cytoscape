@@ -1,6 +1,8 @@
 # Automatio for Cytoscape
 
-Ask an AI agent about the nodes or edges you selected in [Cytoscape](https://cytoscape.org). The agent at [automatio.ai](https://automatio.ai) searches the web and reads pages; its answer, with links to the sources, appears in the results panel. It can also find one value per node and write it to the node table, for a style or a filter.
+Ask an AI agent about the nodes or edges you selected in [Cytoscape](https://cytoscape.org). The agent runs on a large language model (LLM) at [automatio.ai](https://automatio.ai): what you send is processed by that LLM, and its answer can be wrong. The app itself connects to no LLM provider and needs no model key, only an API key of automatio.ai.
+
+The agent searches the web and reads pages. Its answer, with links to the sources, appears in the results panel. It can also find one value per node and write it to the node table, for a style or a filter.
 
 For example:
 
@@ -51,7 +53,7 @@ Over CyREST: `POST http://localhost:1234/v1/commands/automatio/ask` with `{"ques
 - Pictures in an answer become links, so showing it loads nothing.
 - The app itself collects no usage data. Privacy policy of the service: https://automatio.ai/privacy
 
-The answers are written by an AI. Check them, and cite the sources, not the answer.
+The answers are written by an LLM. Check them, and cite the sources, not the answer.
 
 ## When something goes wrong
 
