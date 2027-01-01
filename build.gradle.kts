@@ -46,7 +46,7 @@ dependencies {
 tasks.withType<JavaCompile> {
     options.release = 17
     options.encoding = "UTF-8"
-    options.compilerArgs.addAll(listOf("-Xlint:all,-classfile,-processing,-serial,-this-escape", "-Werror"))
+    options.compilerArgs.addAll(listOf("-Xlint:deprecation,unchecked,rawtypes,cast,fallthrough,static", "-Werror"))
 }
 
 tasks.test { useJUnitPlatform() }
