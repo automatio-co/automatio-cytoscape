@@ -357,7 +357,12 @@ public class Drive {
     }
 
     private static void mouse(Component component, Point point, int buttonMask) throws Exception {
+        // A new window can still move after it is shown.
         Point origin = ui(component::getLocationOnScreen);
+        for (Point before = null; !origin.equals(before); origin = ui(component::getLocationOnScreen)) {
+            before = origin;
+            Thread.sleep(300);
+        }
         robot.mouseMove(origin.x + point.x - 1, origin.y + point.y);
         Thread.sleep(300);
         robot.mouseMove(origin.x + point.x, origin.y + point.y);
